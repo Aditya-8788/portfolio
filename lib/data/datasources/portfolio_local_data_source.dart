@@ -48,12 +48,12 @@ class PortfolioLocalDataSource {
     headline:
         'Flutter Developer building scalable, production-ready mobile apps',
     paragraphs: [
-      'Flutter Developer at WhatBytes and B.Tech Computer Science & Engineering student at Ashokrao Mane Group of Institutions (2022 – 2026, CGPA 6.9). I build cross-platform apps with Flutter & Dart using BLoC state management, Clean Architecture, the Repository Pattern and Dependency Injection (GetIt).',
-      'Hands-on with Firebase Authentication (Email/Password, Google Sign-In, role-based access), Cloud Firestore, REST API integration, JSON parsing, asynchronous programming and CRUD operations — delivered through responsive Material UIs with reusable widgets and smooth Flutter animations.',
+      'Flutter Developer Intern at WhatBytes with a B.Tech in Computer Science & Engineering from Ashokrao Mane Group of Institutions (2022 – 2026, CGPA 6.9). I build cross-platform fintech, healthcare and learning apps with Flutter & Dart using BLoC state management, Clean Architecture, the Repository Pattern and Dependency Injection (GetIt).',
+      'Hands-on with Firebase Authentication (Email/Password, Google Sign-In, role-based access), Cloud Firestore, REST API integration, WebSockets, secure and biometric authentication, pagination and testing — delivered through responsive Material UIs with reusable widgets and smooth Flutter animations.',
       'A strong problem solver: 90+ DSA problems solved on LeetCode & GFG, ranked in the Top 100 of 1800+ students at DBATU, and 3rd place at the Code Carnival secure coding competition (REFLEX 2K25).',
     ],
     stats: [
-      SummaryStat(value: 'WhatBytes', label: 'Flutter Developer'),
+      SummaryStat(value: 'WhatBytes', label: 'Flutter Developer Intern'),
       SummaryStat(value: '90+', label: 'DSA problems solved'),
       SummaryStat(value: 'Top 100', label: 'of 1800+ at DBATU'),
       SummaryStat(value: '6.9', label: 'B.Tech CSE CGPA'),
@@ -62,20 +62,45 @@ class PortfolioLocalDataSource {
 
   static const List<ExperienceItem> _experienceItems = [
     ExperienceItem(
-      role: 'Flutter Developer',
+      role: 'Flutter Developer Intern',
       company: 'WhatBytes',
       location: 'Bengaluru, Karnataka · Remote',
-      period: 'Sep 2026 – Present',
+      period: '17 Sep 2026 – Present',
       icon: Icons.work_rounded,
       current: true,
-      projects: ['Bodhi', 'Cloud Closet', 'Skadoosh'],
-      highlights: [
-        'Redesigned the Home screen of Bodhi, a meditation and spiritual-learning Flutter app (Jump Back In, Explore by Path/Masters, Recommended For You, gallery, side drawer)',
-        'Built Path and Master detail screens, a journey timeline with level progress, and a story-style slide viewer with audio, bookmark and share',
-        'Integrated REST APIs for masters, learning paths and level progress; built a paginated history screen with search and date grouping',
-        'Implemented save-to-collection with bottom sheets to create, edit and delete collections, plus a multi-select item picker',
-        'Contributed to the Cloud Closet and Skadoosh Flutter apps on REST API integration and feature development',
-        'Used ngrok to test API integration against the local backend and Flutter DevTools to debug layout and performance; followed BLoC and Clean Architecture',
+      projects: [
+        ExperienceProject(
+          name: 'MedTales',
+          description:
+              'Social and exam-prep app for patients and healthcare professionals',
+          highlights: [
+            'Built quiz features: multi-subject setup, timed mode, save and resume, retake, mistake review and recap',
+            'Improved WebSocket chat reliability (ping, send timeouts, reconnect) and moved auth tokens to secure storage',
+            'Added cursor pagination to chat, follower and saved lists, post report/mute/block, email verification and daily-limit handling for the Darwin AI assistant',
+          ],
+        ),
+        ExperienceProject(
+          name: 'IWM',
+          description: 'Fintech app for opening and managing a USD account',
+          highlights: [
+            'Built onboarding, OTP sign-up, passcode and Face ID/fingerprint unlock, and connected the multi-step account opening flow (identity check, tax ID, W-8BEN, agreements) to REST APIs',
+            'Developed bank withdrawals with quote, passcode/biometric confirmation, status timeline and receipt, plus account activity with search and paging, and statement PDF downloads',
+            'Handled session expiry with a single token refresh for concurrent 401s; fixed QA issues across Android and iOS',
+          ],
+        ),
+        ExperienceProject(
+          name: 'Bodhi',
+          description: 'Meditation and spiritual-learning app',
+          highlights: [
+            'Redesigned the Home screen and built Path and Master detail screens, a journey timeline with level progress, and a story-style slide viewer with audio, bookmark and share',
+            'Integrated REST APIs for masters, paths and progress; built paginated history with search and save-to-collection',
+          ],
+        ),
+        ExperienceProject(
+          name: 'Cloud Closet, Skadoosh',
+          description:
+              'Contributed REST API integration and feature development',
+        ),
       ],
       tags: [
         'Flutter',
@@ -83,7 +108,9 @@ class PortfolioLocalDataSource {
         'BLoC',
         'Clean Architecture',
         'REST API',
+        'WebSockets',
         'Pagination',
+        'Biometric Auth',
         'Flutter DevTools',
         'ngrok',
       ],
@@ -118,6 +145,10 @@ class PortfolioLocalDataSource {
         Skill(name: 'Flutter Animations'),
         Skill(name: 'Navigation'),
         Skill(name: 'Reusable Widgets'),
+        Skill(name: 'Cross-platform (Android & iOS)'),
+        Skill(name: 'Deep Links'),
+        Skill(name: 'Biometric Authentication'),
+        Skill(name: 'Unit & Widget Testing'),
       ],
     ),
     SkillCategory(
@@ -137,12 +168,16 @@ class PortfolioLocalDataSource {
       skills: [
         Skill(name: 'Firebase Authentication', core: true),
         Skill(name: 'Cloud Firestore', core: true),
-        Skill(name: 'REST API Integration', core: true),
+        Skill(name: 'REST API Integration (Dio)', core: true),
+        Skill(name: 'WebSockets'),
         Skill(name: 'JSON Parsing'),
         Skill(name: 'CRUD Operations'),
         Skill(name: 'Role-based Authentication'),
         Skill(name: 'Asynchronous Programming'),
         Skill(name: 'Pagination'),
+        Skill(name: 'Firestore Security Rules'),
+        Skill(name: 'SharedPreferences'),
+        Skill(name: 'Secure Storage'),
       ],
     ),
     SkillCategory(
@@ -152,10 +187,12 @@ class PortfolioLocalDataSource {
         Skill(name: 'Git', core: true),
         Skill(name: 'GitHub', core: true),
         Skill(name: 'VS Code'),
-        Skill(name: 'IntelliJ'),
+        Skill(name: 'IntelliJ IDEA'),
         Skill(name: 'Firebase Console'),
         Skill(name: 'Flutter DevTools'),
         Skill(name: 'ngrok'),
+        Skill(name: 'Claude'),
+        Skill(name: 'Cursor'),
       ],
     ),
   ];
@@ -200,8 +237,9 @@ class PortfolioLocalDataSource {
       bullets: [
         'Developed a role-based application supporting Customer & Hotel Owner profiles within a single Flutter application',
         'Implemented Firebase Authentication with Email/Password login & secure role-based navigation',
-        'Integrated Cloud Firestore for storing user profiles, hotel information & food data with real-time retrieval',
-        'Developed complete CRUD operations allowing hotel owners to add, update, delete & manage food items',
+        'Built cart, checkout & real-time order tracking using Firestore streams, with a status timeline (Placed, Confirmed, Preparing, Out for Delivery, Delivered) & order cancellation',
+        'Wrote Firestore security rules for role-based access, with SharedPreferences login sessions',
+        'Developed a hotel dashboard with full CRUD for menu items & order status updates',
         'Displayed food details including price, category, calories, protein, carbohydrates & fat for customers',
         'Applied BLoC, Clean Architecture, Repository Pattern & Dependency Injection for maintainable code',
         'Designed responsive UI with reusable widgets, smooth animations & modern Material Design',

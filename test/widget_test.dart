@@ -33,7 +33,7 @@ Future<void> scrollTo(WidgetTester tester, double offset) async {
 void main() {
   testWidgets('renders hero content', (WidgetTester tester) async {
     await pumpAt(tester, const Size(1280, 900));
-    expect(find.text('Building Scalable Cross-Platform Apps with Flutter'),
+    expect(find.text('Flutter Developer at WhatBytes'),
         findsOneWidget);
     expect(find.text('Aditya Khochikar'), findsWidgets);
   });
@@ -42,28 +42,35 @@ void main() {
       (WidgetTester tester) async {
     await pumpAt(tester, const Size(420, 800));
 
-    // Nav links hidden behind hamburger (below 1180px).
+    // Nav links hidden behind hamburger (below 1360px).
     expect(find.byIcon(Icons.menu_rounded), findsOneWidget);
     // Only the section headings are present before opening the menu.
-    expect(find.text('Certifications'), findsNothing);
+    expect(find.text('Achievements'), findsNothing);
     expect(find.text('Contact'), findsNothing);
 
     await tester.tap(find.byIcon(Icons.menu_rounded));
     await tester.pump(const Duration(milliseconds: 400));
 
-    // Mobile menu links now present ("Certifications" = menu link).
-    expect(find.text('Certifications'), findsOneWidget);
+    // Mobile menu links now present ("Achievements" = menu link).
+    expect(find.text('Achievements'), findsOneWidget);
     expect(find.text('Contact'), findsOneWidget);
   });
 
   testWidgets('displays desktop nav links on wide screens',
       (WidgetTester tester) async {
-    await pumpAt(tester, const Size(1280, 900));
-    // Desktop nav link present ("Certifications" only in nav, heading uses
-    // uppercase label + "Certifications & Achievements" title).
-    expect(find.text('Certifications'), findsOneWidget);
+    await pumpAt(tester, const Size(1440, 900));
+    // Inline links need at least 1360px (see useCompactNav).
+    expect(find.text('Achievements'), findsOneWidget);
     expect(find.text('Contact'), findsOneWidget);
     expect(find.byIcon(Icons.menu_rounded), findsNothing);
+  });
+
+  testWidgets('groups WhatBytes work by app', (WidgetTester tester) async {
+    await pumpAt(tester, const Size(1280, 900));
+    expect(find.text('17 Sep 2026 – Present'), findsOneWidget);
+    for (final app in ['MedTales', 'IWM', 'Bodhi']) {
+      expect(find.text(app), findsOneWidget);
+    }
   });
 
   testWidgets('renders skill bars', (WidgetTester tester) async {
@@ -86,7 +93,10 @@ void main() {
       // RenderFlex-overflow throws during these frames. Driving the scroll
       // position directly (no pointer events) avoids destabilising the
       // continuously-animating particle background mid-gesture.
-      const total = 3000.0;
+      final total = tester
+          .state<ScrollableState>(find.byType(Scrollable).first)
+          .position
+          .maxScrollExtent;
       for (var i = 0; i <= 10; i++) {
         await scrollTo(tester, (total / 10) * i);
       }

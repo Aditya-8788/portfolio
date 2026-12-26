@@ -190,36 +190,9 @@ class _Content extends StatelessWidget {
             _Meta(icon: Icons.location_on_rounded, text: item.location),
           ],
         ),
-        if (item.projects.isNotEmpty) ...[
-          const SizedBox(height: 16),
-          Wrap(
-            spacing: 8,
-            runSpacing: 8,
-            crossAxisAlignment: WrapCrossAlignment.center,
-            children: [
-              Text('Projects:', style: AppText.mono(12, letterSpacing: 0.6)),
-              for (final project in item.projects)
-                TechChip(project, dotColor: AppColors.purple),
-            ],
-          ),
-        ],
-        const SizedBox(height: 16),
-        for (final highlight in item.highlights)
-          Padding(
-            padding: const EdgeInsets.only(bottom: 8),
-            child: Row(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  '▸ ',
-                  style: textTheme.bodyMedium!.copyWith(color: AppColors.cyan),
-                ),
-                Expanded(child: Text(highlight, style: textTheme.bodyMedium)),
-              ],
-            ),
-          ),
+        for (final project in item.projects) _ProjectBlock(project: project),
         if (item.tags.isNotEmpty) ...[
-          const SizedBox(height: 10),
+          const SizedBox(height: 18),
           Wrap(
             spacing: 8,
             runSpacing: 8,
@@ -227,6 +200,57 @@ class _Content extends StatelessWidget {
           ),
         ],
       ],
+    );
+  }
+}
+
+/// An app name, what it is, and the work done on it.
+class _ProjectBlock extends StatelessWidget {
+  const _ProjectBlock({required this.project});
+
+  final ExperienceProject project;
+
+  @override
+  Widget build(BuildContext context) {
+    final textTheme = Theme.of(context).textTheme;
+
+    return Padding(
+      padding: const EdgeInsets.only(top: 20),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            project.name,
+            style: textTheme.titleMedium!.copyWith(
+              fontFamily: AppText.displayFont,
+              color: AppColors.textPrimary,
+            ),
+          ),
+          const SizedBox(height: 4),
+          Text(
+            project.description,
+            style: textTheme.bodyMedium!.copyWith(fontStyle: FontStyle.italic),
+          ),
+          for (final highlight in project.highlights)
+            Padding(
+              padding: const EdgeInsets.only(top: 8),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    '▸ ',
+                    style: textTheme.bodyMedium!.copyWith(
+                      color: AppColors.cyan,
+                    ),
+                  ),
+                  Expanded(
+                    child: Text(highlight, style: textTheme.bodyMedium),
+                  ),
+                ],
+              ),
+            ),
+        ],
+      ),
     );
   }
 }

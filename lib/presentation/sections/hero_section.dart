@@ -145,7 +145,7 @@ class _LeftPane extends StatelessWidget {
         ),
         const SizedBox(height: 20),
         Text(
-          'Flutter Developer with industry experience building cross-platform mobile apps using Flutter, Dart, BLoC and Clean Architecture. Skilled in REST API integration, Firebase Authentication, Cloud Firestore, responsive UI and debugging with Flutter DevTools.',
+          'Flutter Developer with industry experience building cross-platform fintech, healthcare and learning apps using Flutter, Dart, BLoC and Clean Architecture. Skilled in REST API integration, secure authentication, Firebase, responsive UI, testing and debugging with Flutter DevTools.',
           textAlign: desktop ? TextAlign.start : TextAlign.center,
           style: Theme.of(context).textTheme.bodyLarge,
         ),
@@ -388,7 +388,7 @@ class _QuoteCard extends StatelessWidget {
             const SizedBox(width: 14),
             Expanded(
               child: Text(
-                'Currently building Bodhi, Cloud Closet and Skadoosh at WhatBytes (Sep 2026 – Present) — B.Tech CSE (CGPA 6.9) with 90+ DSA problems solved and a Top 100 rank of 1800+ students at DBATU.',
+                'Building MedTales, IWM and Bodhi as a Flutter Developer Intern at WhatBytes (17 Sep 2026 – Present) — B.Tech CSE (CGPA 6.9) with 90+ DSA problems solved and a Top 100 rank of 1800+ students at DBATU.',
                 style: Theme.of(context).textTheme.bodyMedium!.copyWith(
                       color: AppColors.textPrimary,
                       fontFamily: AppText.displayFont,
@@ -413,9 +413,9 @@ class _TerminalCard extends StatelessWidget {
     r'aditya@flutter:~$ ls ./architecture',
     'clean/  bloc/  repositories/  features/',
     r'aditya@flutter:~$ cat work.txt',
-    'whatbytes · bodhi · cloud_closet · skadoosh',
+    'whatbytes · medtales · iwm · bodhi',
     r'aditya@flutter:~$ status',
-    'Flutter Developer @ WhatBytes ✓',
+    'Flutter Developer Intern @ WhatBytes ✓',
   ];
 
   @override

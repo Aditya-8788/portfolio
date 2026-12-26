@@ -1,5 +1,18 @@
 import 'package:flutter/material.dart';
 
+/// One app worked on during an [ExperienceItem].
+class ExperienceProject {
+  const ExperienceProject({
+    required this.name,
+    required this.description,
+    this.highlights = const [],
+  });
+
+  final String name;
+  final String description;
+  final List<String> highlights;
+}
+
 class ExperienceItem {
   const ExperienceItem({
     required this.role,
@@ -7,7 +20,6 @@ class ExperienceItem {
     required this.location,
     required this.period,
     required this.icon,
-    required this.highlights,
     this.current = false,
     this.projects = const [],
     this.tags = const [],
@@ -18,8 +30,7 @@ class ExperienceItem {
   final String location;
   final String period;
   final IconData icon;
-  final List<String> highlights;
   final bool current;
-  final List<String> projects;
+  final List<ExperienceProject> projects;
   final List<String> tags;
 }
